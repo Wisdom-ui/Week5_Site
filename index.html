@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisdom Nwosu - Professional Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;800&family=Zen+Maru+Gothic:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FBF9F6;
+            --text-color: #2C2C2C;
+            --heading-color: #1A1A1A;
+            --accent-color: #D9574B;
+            --accent-light: #F2D8D5;
+            --secondary-color: #6B7A8F;
+            --border-color: #E6E1DA;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(251, 249, 246, 0.9);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Zen Maru Gothic', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+            font-weight: 400;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--heading-color);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        header {
+            padding: 8rem 1rem 5rem;
+            text-align: center;
+            position: relative;
+            background-color: var(--bg-color);
+        }
+
+        header h1 {
+            font-size: 4rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        header h1 span {
+            font-weight: 800;
+            color: var(--accent-color);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.5rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--accent-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            color: var(--heading-color);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--heading-color);
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        .reflection-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 2px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+
+        .reflection-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-color);
+        }
+
+        .reflection-box h4 {
+            margin-top: 0;
+            color: var(--accent-color);
+            font-family: var(--font-heading);
+        }
+
+        details {
+            margin-bottom: 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        details:hover {
+            box-shadow: var(--shadow-soft);
+        }
+
+        details[open] {
+            border-left: 4px solid var(--accent-color);
+        }
+
+        summary {
+            cursor: pointer;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--heading-color);
+            padding: 1.5rem;
+            list-style: none;
+            position: relative;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+
+        details[open] summary::after {
+            content: '−';
+        }
+
+        .details-content {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .highlight-box {
+            background: var(--bg-color);
+            border-left: 2px solid var(--accent-color);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            font-weight: 300;
+        }
+
+        /* Styled card for videos to replace empty iframes */
+        .video-card {
+            margin-top: 2rem;
+            background: var(--heading-color);
+            border-radius: 2px;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .video-card .play-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .video-card p {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--bg-color);
+        }
+
+        .video-link {
+            display: inline-block;
+            text-align: center;
+            padding: 1rem 2rem;
+            background: var(--bg-color);
+            color: var(--heading-color);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .video-link:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        ul {
+            margin-bottom: 1.5rem;
+            padding-left: 1.2rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            font-weight: 300;
+        }
+
+        .references p {
+            font-size: 0.85rem;
+            padding-left: 2rem;
+            text-indent: -2rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            border-top: 1px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.8rem; }
+            header { padding: 5rem 1rem 3rem; }
+            section { padding: 2.5rem 0; }
+            h2 { font-size: 2rem; }
+            nav ul { gap: 1rem; flex-direction: column; align-items: center; }
+            .reflection-box { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Hello, I'm <span>Wisdom Nwosu</span></h1>
+        <p>IT Professional | Cloud Architect | Cybersecurity Specialist</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <ul>
+            <li><a href="#section-a">Spiritual Progression</a></li>
+            <li><a href="#reflection">Reflection Activity</a></li>
+            <li><a href="#section-b">Professional Growth</a></li>
+            <li><a href="#section-c">Integrated Projects</a></li>
+            <li><a href="#section-d">Deep Refinement</a></li>
+            <li><a href="#references">References</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="section-a" class="reveal">
+            <h2>Spiritual Progression</h2>
+            <p><strong>Faith, Agency, and Technical Stewardship</strong></p>
+            <p>In Information Technology, technical skill without moral character is incomplete. True professional excellence requires aligning daily engineering decisions with enduring spiritual principles. Reflecting on Doctrine and Covenants 58:26–28 reinforces that exercising righteous agency means taking ownership of outcomes rather than doing the bare minimum (The Church of Jesus Christ of Latter day Saints, 1981).</p>
+
+            <h3>Integrity and Data Stewardship</h3>
+            <p>Whether configuring a PostgreSQL database or securing a Linux server, engineers are entrusted with systems that hold real people's information and livelihoods. Applying strict access controls, encryption, and honest documentation is an expression of spiritual integrity, protecting what has been entrusted to my care even when no one is auditing my work.</p>
+
+            <h3>Courageous Problem Solving</h3>
+            <p>Navigating complex cloud deployments or unfamiliar Linux kernel behaviors often tests patience and confidence. Drawing on President Jeffrey R. Holland’s teaching to choose faith over fear when facing uncertainty helps me approach difficult technical obstacles with calm persistence, testing hypotheses one step at a time until a clean solution emerges (Holland, 2021).</p>
+
+            <h3>Grace Under Pressure</h3>
+            <p>Technical environments inevitably produce unexpected errors, tight deadlines, and team friction. Elder Joseph B. Wirthlin’s message on responding to adversity with resilience and charity guides how I collaborate with peers, focusing on shared solutions rather than blame (Wirthlin, 2008).</p>
+        </section>
+
+        <section id="reflection" class="reveal">
+            <h2>Reflection Activity</h2>
+            <p>As part of this week's refinement, I engaged in a reflective activity to deepen my understanding of how spiritual beliefs and professional practices intertwine. The following insights are drawn from the assigned resources and personal contemplation.</p>
+
+            <div class="reflection-box">
+                <h4>Insights from President and Sister Kusch</h4>
+                <p>President and Sister Kusch taught that understanding helps us know and feel the why of Heavenly Father’s desires for us. They emphasized that I can do all things through Christ is not just a motto but a lived reality when we seek to understand His will. In a technical context, this means seeking to understand the ethical implications of my work, not just the mechanical steps to complete a task.</p>
+                
+                <div class="video-card">
+                    <span class="play-icon">▶</span>
+                    <p>Watch: I Tell You These Things That Ye May Understand</p>
+                    <a href="https://speeches.ensign.edu/devotional/president-bruce-c-kusch-and-sister-alynda-kusch-01-2023" target="_blank" class="video-link">Open Video</a>
+                </div>
+            </div>
+
+            <div class="reflection-box">
+                <h4>Insights from Neill F. Marriott: Stand in Truth</h4>
+                <p>Neill F. Marriott powerfully testified that yoking to the Savior brings us peace and confidence. It brings us hope and joy. He is steadfast. He will not fail us. She also noted that our confidence in truth varies according to our connection to God, which is why daily habits are so important. This directly applies to my professional life. My confidence in handling difficult technical challenges is strengthened when I maintain daily spiritual habits that keep me yoked to Christ.</p>
+
+                <div class="video-card">
+                    <span class="play-icon">▶</span>
+                    <p>Watch: Stand in Truth</p>
+                    <a href="https://speeches.ensign.edu/devotional/neill-foote-marriott-10-2023" target="_blank" class="video-link">Open Video</a>
+                </div>
+            </div>
+
+            <div class="reflection-box">
+                <h4>Insights from Embracing Differences and Overcoming Contention</h4>
+                <p>The BYU Idaho Leadership Toolkit resource on embracing differences teaches that a universal human need is the desire to belong. It emphasizes that contention is of the devil and that charity is the antidote to contention. In IT, where team friction and differing technical opinions are common, choosing charity and seeking unity through diversity is a Christlike attribute that I strive to cultivate.</p>
+
+                <div class="video-card">
+                    <span class="play-icon">▶</span>
+                    <p>Watch: Embracing Differences and Overcoming Contention</p>
+                    <a href="https://video.byui.edu/media/t/1_udswg58u" target="_blank" class="video-link">Open Video</a>
+                </div>
+            </div>
+
+            <h3>Personal Warning Signs and Realignment</h3>
+            <p>Through this reflection, I have gained awareness of personal warning signs that may cause my spiritual beliefs and professional practices to diverge. These include:</p>
+            <ul>
+                <li><strong>Pride in Technical Expertise:</strong> When I begin to believe that my way is the only correct way, I risk becoming contentious and dismissive of others contributions.</li>
+                <li><strong>Neglecting Daily Spiritual Habits:</strong> When I allow deadlines or technical problems to crowd out prayer and scripture study, my connection to God weakens, and I become more susceptible to fear and frustration.</li>
+                <li><strong>Compartmentalization:</strong> When I treat my spiritual life as separate from my work life, I fail to bring my whole self to my engineering decisions.</li>
+            </ul>
+            <p>To realign, I will develop the Christlike attribute of humility by actively seeking input from colleagues and admitting when I do not have the answer. I will protect my daily spiritual habits as essential priorities. And I will practice the discipline of inviting the Spirit into my technical work through prayer before difficult tasks.</p>
+
+            <h3>A Mental Map for Maintaining Alignment</h3>
+            <p>I created the following mental map to capture my insights about integrating Christ's teachings into my personal and professional life. It serves as a reflective piece to guide my continued growth.</p>
+            <ul>
+                <li><strong>Anchor:</strong> Yoke to Christ through daily prayer and scripture study.</li>
+                <li><strong>Filter:</strong> Evaluate technical decisions through the lens of integrity, stewardship, and charity.</li>
+                <li><strong>Action:</strong> Approach challenges with faith rather than fear, and collaborate with grace under pressure.</li>
+                <li><strong>Correction:</strong> When pride or contention arises, realign through humility and a renewed commitment to charity.</li>
+            </ul>
+        </section>
+
+        <section id="section-b" class="reveal">
+            <h2>Professional Growth</h2>
+            
+            <h3>Professional Introduction</h3>
+            <p>I am an Information Technology professional and bachelor's degree candidate specializing in Cloud Architecture, Linux Server Administration, Cybersecurity Hardening, and Data Analytics. With hands on experience spanning Microsoft Azure, AWS, Terraform, Windows and Linux server environments, PostgreSQL, and Power BI, alongside international leadership and communication experience in West and Central Africa, I bridge deep technical troubleshooting with clear, human centered collaboration.</p>
+
+            <h3>Tailored IT Résumé Snapshot</h3>
+            
+            <h4>Core Technical Competencies</h4>
+            <ul>
+                <li><strong>Cloud and Infrastructure:</strong> Microsoft Azure (Entra ID, VNets, Subnets, Azure Monitor, Backup Vaults), AWS, Terraform (IaC), Hyper V / Virtualization</li>
+                <li><strong>Operating Systems and Security:</strong> Linux Administration (RHEL, Ubuntu, Kali), Windows Server, SSH Hardening, UFW/Firewalld, SELinux/AppArmor, Least Privilege IAM</li>
+                <li><strong>Databases and Analytics:</strong> PostgreSQL (DataGrip), SQL Query Optimization, Power BI Desktop, Tableau</li>
+                <li><strong>Automation and Diagnostics:</strong> Bash, Python, PowerShell, Wireshark, sysctl, iostat, journalctl</li>
+            </ul>
+
+            <h4>Relevant Experience</h4>
+            <ul>
+                <li><strong>IT Tier 1 Work Study Support:</strong> Delivered technical diagnostics, hardware and software troubleshooting, and structured system documentation.</li>
+                <li><strong>AI Data Annotator (Turing and Atlas):</strong> Evaluated complex technical and analytical outputs for accuracy, reasoning quality, and safety compliance.</li>
+                <li><strong>Business Development and Operations (Pearl27 and Skep Foundation):</strong> Led stakeholder engagement, operational planning, and digital strategy initiatives.</li>
+                <li><strong>Educator and Cross Cultural Communicator (Congo and Ghana):</strong> Taught French for two years in Congo and tutored in Accra, Ghana, building adaptability, empathy, and clear communication across diverse teams.</li>
+            </ul>
+        </section>
+
+        <section id="section-c" class="reveal">
+            <h2>Integrated Projects</h2>
+            <p>Click on each project below to expand and read the technical and spiritual narratives.</p>
+            
+            <details>
+                <summary>Project 1: Multi Server Cloud Infrastructure Design in Microsoft Azure</summary>
+                <div class="details-content">
+                    <p><strong>Technical Description:</strong> Designed and deployed a segmented multi server environment in Microsoft Azure incorporating Virtual Networks (VNets), isolated subnets, Entra ID security groups, automated Backup Vaults, and Azure Monitor Data Collection Rules for centralized telemetry.</p>
+                    <div class="highlight-box">
+                        <p><strong>Spiritual and Ethical Integration:</strong> Designing network segmentation and disaster recovery backups reflects the principle of proactive preparation and stewardship (Doctrine and Covenants 38:30). By isolating sensitive workloads and ensuring reliable recovery points, this architecture protects organizational continuity and respects the trust placed in system administrators.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>Project 2: PostgreSQL Relational Querying and Business Intelligence Dashboarding</summary>
+                <div class="details-content">
+                    <p><strong>Technical Description:</strong> Built and debugged complex multi table PostgreSQL queries in DataGrip to extract, clean, and aggregate operational datasets, transforming raw records into interactive decision making dashboards in Power BI Desktop and Tableau.</p>
+                    <div class="highlight-box">
+                        <p><strong>Spiritual and Ethical Integration:</strong> Working with data carries an ethical obligation to represent truth accurately without distortion. Debugging schema mismatches and validating query logic taught me patience, intellectual honesty, and humility, ensuring stakeholders make decisions based on reliable facts rather than flawed assumptions.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>Project 3: Linux Server Performance Tuning and Security Hardening (Flagship Project)</summary>
+                <div class="details-content">
+                    <p><strong>Technical Description:</strong> Hardened and tuned a production style Linux server environment by configuring kernel runtime parameters (sysctl), establishing storage and I/O baselines (df i, iostat, iotop), hardening SSH with key based authentication, enforcing default deny firewalls, enabling SELinux mandatory access controls, and implementing granular sudo policies.</p>
+                    <div class="highlight-box">
+                        <p><strong>Spiritual and Ethical Integration:</strong> This project embodies the balance between vigilance and service. Restricting privileges and monitoring system health mirrors spiritual watchfulness, closing vulnerabilities before harm occurs while ensuring legitimate users and services operate smoothly.</p>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <section id="section-d" class="reveal">
+            <h2>Deep Refinement</h2>
+            <p>Focusing on Project 3: Linux Server Performance Tuning and Security Hardening</p>
+
+            <h3>Complex Technical Challenges and Refinements Implemented</h3>
+            
+            <h4>1. Challenge 1: Balancing Strict Security with Service Availability</h4>
+            <ul>
+                <li><strong>Decision and Refinement:</strong> Enabling SELinux in enforcing mode and stripping broad root privileges initially blocked legitimate web and deployment workflows. Rather than disabling SELinux or granting blanket ALL=(ALL:ALL) ALL sudo rights, I audited denial logs, restored proper file security contexts (restorecon), and authored scoped drop in rules in /etc/sudoers.d/ allowing service accounts to restart only specific systemd units (Red Hat, 2025).</li>
+                <li><strong>Impact:</strong> Eliminated privilege escalation pathways while maintaining zero downtime service deployments.</li>
+            </ul>
+
+            <h4>2. Challenge 2: Preventing Silent Resource Exhaustion Under Load</h4>
+            <ul>
+                <li><strong>Decision and Refinement:</strong> High concurrency workloads risked exhausting file descriptors and memory swap space. I established baseline telemetry using iostat and df i, then methodically adjusted vm.swappiness and fs.file max one parameter at a time via /etc/sysctl.d/, documenting each change against latency benchmarks (Red Hat, 2025).</li>
+                <li><strong>Impact:</strong> Reduced disk I/O bottlenecks and improved system responsiveness under peak load.</li>
+            </ul>
+
+            <h3>Ethical Considerations and Decision Making Documentation</h3>
+            <ul>
+                <li><strong>Privacy versus Surveillance in Log Monitoring:</strong> Centralized logging (journald and fail2ban) is essential for intrusion detection and forensics, yet excessive logging can inadvertently capture sensitive user payloads or personal identifiers. I configured log rotation and restricted log read permissions strictly to audited administrative accounts, so security monitoring protects users without violating their privacy (National Institute of Standards and Technology [NIST], 2020).</li>
+                <li><strong>Accountability Over Convenience:</strong> Eliminating shared root logins in favor of individual accounts with sudo auditing creates a transparent record of administrative actions. Ethically, true accountability protects both the organization and honest administrators by ensuring every change is traceable and reversible (NIST, 2020).</li>
+            </ul>
+        </section>
+
+        <section id="references" class="references reveal">
+            <h2>References</h2>
+            <p>Holland, J. R. (2021, October). Be not afraid, only believe [Video]. The Church of Jesus Christ of Latter day Saints. https://www.churchofjesuschrist.org/study/general-conference/2021/10/14holland</p>
+            <p>Marriott, N. F. (2023, October 17). Stand in truth [Devotional address]. Ensign College. https://speeches.ensign.edu/devotional/neill-foote-marriott-10-2023</p>
+            <p>National Institute of Standards and Technology. (2020). Security and privacy controls for information systems and organizations (NIST Special Publication 800 53, Rev. 5). U.S. Department of Commerce. https://doi.org/10.6028/NIST.SP.800-53r5</p>
+            <p>Red Hat. (2025). Security hardening: Red Hat Enterprise Linux 9 documentation. Red Hat Customer Portal. https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/index</p>
+            <p>The Church of Jesus Christ of Latter day Saints. (1981). The Doctrine and Covenants of The Church of Jesus Christ of Latter day Saints. https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/58</p>
+            <p>Wirthlin, J. B. (2008, October). Come what may, and love it [Video]. The Church of Jesus Christ of Latter day Saints. https://www.churchofjesuschrist.org/study/general-conference/2008/10/come-what-may-and-love-it</p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Wisdom Nwosu. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            root: null,
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
